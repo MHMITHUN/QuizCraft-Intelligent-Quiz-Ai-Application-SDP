@@ -1,0 +1,44 @@
+====================================================================================================
+DETAILED REPORT CONTENT EXTRACTION
+====================================================================================================
+
+### Abstract
+This project introduces QuizCraft, an AI-powered mobile application designed to automate the creation of high-quality, personalized quizzes from various content sources. The system directly addresses the significant challenges and inefficiencies of manual quiz preparation by enabling users�across Guest, Student, Teacher, and Admin roles�to upload raw text, PDF documents, or images, which are then instantly transformed into customizable multiple-choice, true/false, or short-answer assessments.
+The core technology stack utilizes Google Gemini for intelligent question and detailed explanation generation, ensuring educational accuracy and relevance. The application is built with React Native (Expo) for robust cross-platform mobile access and uses a Node.js/Express backend with MongoDB Atlas for data persistence. Critically, QuizCraft integrates MongoDB Atlas Vector Search and the gemini-embedding-001 model to convert questions into vector embeddings. This implementation enables sophisticated semantic search, allowing users to retrieve highly relevant quiz content based on conceptual meaning rather than simple keyword matching.
+The implementation successfully delivered a secure, role-based system with specialized modules for AI generation, class management, and analytics. While the system's reliance on external AI APIs introduces limitations regarding usage costs and text extraction accuracy from low-quality images, QuizCraft provides a demonstrable, scalable solution that drastically reduces preparation time for educators and significantly enhances the quality and personalization of assessment practice for students. Future work will focus on adaptive learning features and advanced content parsing to further enhance the platform's value.
+Chapter 1 : INTRODUCTION
+
+##### 1.1. Problem Specification
+The manual creation of high-quality quizzes is a time-consuming and labor-intensive process for educators and trainers. It requires significant subject matter expertise and careful design to ensure the questions are accurate and relevant.
+Existing assessment tools often face several limitations:
+They frequently lead to the reuse of outdated or generic material.
+Students often struggle to find practice questions that are perfectly aligned with their specific course topics or desired difficulty levels.
+Most current tools lack integrated AI capabilities for instant content transformation, possess poor mobile support, or fail to unify content, quizzes, and performance analytics into a single, cohesive workflow.
+This project addresses the core challenge of inefficiency and lack of personalization in quiz creation, aiming to free up valuable time for educators and provide dynamic, relevant practice material for learners.
+
+##### 1.2. Objectives
+The primary objectives of this project are:
+To develop an AI-powered system capable of generating quizzes from text, PDF documents, and images.
+To enable semantic search of quiz content using vector embeddings for fast retrieval of related or similar questions.
+To support multiple user roles (Guest, Student, Teacher, Admin) with appropriate permissions.
+To provide students with personalized learning experiences through detailed explanations and analytics.
+To design a scalable, secure, and mobile-friendly platform for quiz generation and practice.
+To integrate modern technologies such as Google Gemini, MongoDB Vector Search, and React Native.
+1.3. Flow of the Project
+The QuizCraft project follows a defined technological flow, beginning with content ingestion and culminating in quiz storage and intelligent retrieval.
+1. Content Ingestion & Extraction:
+The user uploads content (Text, PDF, or Image) via the mobile interface.
+For file uploads, the system uses parsers (pdf-parse) or Optical Character Recognition (OCR) (Tesseract.js) to extract the clean, readable text.
+2. AI Processing & Quiz Generation:
+The extracted text, along with user-specified parameters (difficulty, type, question count), is sent to the Google Gemini API.
+Gemini processes the content and generates a structured JSON object containing the questions, answer options, and detailed explanations.
+3.  Data Persistence & Embedding Indexing:
+The generated quiz and its questions are saved to the MongoDB Atlas database.
+Concurrently, each question is passed to the gemini-embedding-001 model to create a vector (numerical representation) of its semantic meaning.
+This vector, along with key metadata, is indexed using MongoDB Atlas Vector Search to facilitate rapid semantic retrieval.
+4.  Retrieval & Assessment:
+The user takes the quiz, and their responses are recorded in the quiz_histories collection.
+When searching, the user's query is also converted to a vector, which is used to perform a cosine similarity search against the indexed question vectors to find highly relevant material.
+
+##### 1.4. Organization Of Project Report
+This report is organized into six chapters:

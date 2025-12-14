@@ -1,0 +1,83 @@
+================================================================================
+PDF ANALYSIS - QuizCraft Report
+================================================================================
+
+Total Pages: 23
+
+Extracting images to: extracted_images
+
+================================================================================
+
+--- Page 4 ---
+Images found: 2
+  [1] Saved: figure_4_1.jpeg (43802 bytes)
+  [2] Saved: figure_4_2.jpeg (61689 bytes)
+
+--- Page 9 ---
+Images found: 2
+  [3] Saved: figure_9_1.jpeg (115448 bytes)
+  [4] Saved: figure_9_2.jpeg (36517 bytes)
+
+--- Page 10 ---
+Images found: 1
+  [5] Saved: figure_10_1.jpeg (106938 bytes)
+
+--- Page 11 ---
+Images found: 4
+  [6] Saved: figure_11_1.jpeg (34564 bytes)
+  [7] Saved: figure_11_2.jpeg (67301 bytes)
+  [8] Saved: figure_11_3.jpeg (74094 bytes)
+  [9] Saved: figure_11_4.jpeg (63511 bytes)
+
+--- Page 16 ---
+Images found: 6
+  [10] Saved: figure_16_1.jpeg (42239 bytes)
+  [11] Saved: figure_16_2.jpeg (24702 bytes)
+  [12] Saved: figure_16_3.jpeg (38957 bytes)
+  [13] Saved: figure_16_4.jpeg (39258 bytes)
+  [14] Saved: figure_16_5.jpeg (39631 bytes)
+  [15] Saved: figure_16_6.jpeg (55421 bytes)
+
+--- Page 17 ---
+Images found: 3
+  [16] Saved: figure_17_1.jpeg (39193 bytes)
+  [17] Saved: figure_17_2.jpeg (29493 bytes)
+  [18] Saved: figure_17_3.jpeg (40291 bytes)
+
+--- Page 18 ---
+Images found: 3
+  [19] Saved: figure_18_1.jpeg (28139 bytes)
+  [20] Saved: figure_18_2.jpeg (23217 bytes)
+  [21] Saved: figure_18_3.jpeg (13716 bytes)
+
+================================================================================
+EXTRACTION COMPLETE
+Total images extracted: 21
+================================================================================
+
+
+EXTRACTING TEXT STRUCTURE FOR FIGURE IDENTIFICATION...
+
+Page 2: List of Figures
+Page 2: Figure Name
+Page 3: Table of Contents
+Page 3: List of Figures
+Page 10: to-many relationships through junction tables (e.g., class_students linking users to classes).
+Page 15: Network: A stable Wi-Fi or 4G LTE connection is essential for all API, AI, and database calls.
+Page 16: Fig. 6 — Welcome Screen
+Page 16: Fig. 9 — Subscription
+Page 16: Fig. 7 — Sign Up (EN)
+Page 16: Fig. 10 — Admin Profile
+Page 16: Fig. 8 — Sign Up (BN)
+Page 16: Fig. 11— Admin Dashboard
+Page 17: Fig. 12 — Generate Quiz
+Page 17: Fig. 13— Teacher Profile (EN)
+Page 17: Fig. 14 — Teacher Home (BN)
+Page 18: Fig. 15 — Student Profile
+Page 18: Fig. 16 — Student Home (EN)
+Page 18: Fig. 17 — Leaderboard
+Page 22: 3. Configure .env file:
+
+================================================================================
+Done! Check the 'extracted_images' folder for all figures.
+================================================================================

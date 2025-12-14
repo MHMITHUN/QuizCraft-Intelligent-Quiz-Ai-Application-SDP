@@ -1,0 +1,14 @@
+====================================================================================================
+DETAILED PAGE-BY-PAGE ANALYSIS - FIGURES AND CAPTIONS
+====================================================================================================
+
+====================================================================================================
+PAGE 4
+====================================================================================================
+1
+Chapter 1 : INTRODUCTION
+1.1. Problem Specification
+The manual creation of high-quality quizzes is a time-consuming and labor-intensive process for
+educators and trainers. It requires significant subject matter expertise and careful design to ensure the
+questions are accurate and relevant.
+Existing assessment tools often face several limitations:

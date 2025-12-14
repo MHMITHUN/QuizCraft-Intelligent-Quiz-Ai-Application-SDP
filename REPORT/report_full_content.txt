@@ -1,0 +1,338 @@
+====================================================================================================
+QUIZCRAFT REPORT - FULL CONTENT EXTRACTION
+====================================================================================================
+
+
+
+## Abstract
+================================================================================
+This project introduces QuizCraft, an AI-powered mobile application designed to automate the creation of high-quality, personalized quizzes from various content sources. The system directly addresses the significant challenges and inefficiencies of manual quiz preparation by enabling users—across Guest, Student, Teacher, and Admin roles—to upload raw text, PDF documents, or images, which are then instantly transformed into customizable multiple-choice, true/false, or short-answer assessments.
+The core technology stack utilizes Google Gemini for intelligent question and detailed explanation generation, ensuring educational accuracy and relevance. The application is built with React Native (Expo) for robust cross-platform mobile access and uses a Node.js/Express backend with MongoDB Atlas for data persistence. Critically, QuizCraft integrates MongoDB Atlas Vector Search and the gemini-embedding-001 model to convert questions into vector embeddings. This implementation enables sophisticated semantic search, allowing users to retrieve highly relevant quiz content based on conceptual meaning rather than simple keyword matching.
+The implementation successfully delivered a secure, role-based system with specialized modules for AI generation, class management, and analytics. While the system's reliance on external AI APIs introduces limitations regarding usage costs and text extraction accuracy from low-quality images, QuizCraft provides a demonstrable, scalable solution that drastically reduces preparation time for educators and significantly enhances the quality and personalization of assessment practice for students. Future work will focus on adaptive learning features and advanced content parsing to further enhance the platform's value.
+List of Figures
+Table of Contents
+Chapter 1 : INTRODUCTION
+
+#### 1.1. Problem Specification
+The manual creation of high-quality quizzes is a time-consuming and labor-intensive process for educators and trainers. It requires significant subject matter expertise and careful design to ensure the questions are accurate and relevant.
+Existing assessment tools often face several limitations:
+They frequently lead to the reuse of outdated or generic material.
+Students often struggle to find practice questions that are perfectly aligned with their specific course topics or desired difficulty levels.
+Most current tools lack integrated AI capabilities for instant content transformation, possess poor mobile support, or fail to unify content, quizzes, and performance analytics into a single, cohesive workflow.
+This project addresses the core challenge of inefficiency and lack of personalization in quiz creation, aiming to free up valuable time for educators and provide dynamic, relevant practice material for learners.
+
+#### 1.2. Objectives
+The primary objectives of this project are:
+To develop an AI-powered system capable of generating quizzes from text, PDF documents, and images.
+To enable semantic search of quiz content using vector embeddings for fast retrieval of related or similar questions.
+To support multiple user roles (Guest, Student, Teacher, Admin) with appropriate permissions.
+To provide students with personalized learning experiences through detailed explanations and analytics.
+To design a scalable, secure, and mobile-friendly platform for quiz generation and practice.
+To integrate modern technologies such as Google Gemini, MongoDB Vector Search, and React Native.
+1.3. Flow of the Project
+The QuizCraft project follows a defined technological flow, beginning with content ingestion and culminating in quiz storage and intelligent retrieval.
+1. Content Ingestion & Extraction:
+The user uploads content (Text, PDF, or Image) via the mobile interface.
+For file uploads, the system uses parsers (pdf-parse) or Optical Character Recognition (OCR) (Tesseract.js) to extract the clean, readable text.
+2. AI Processing & Quiz Generation:
+The extracted text, along with user-specified parameters (difficulty, type, question count), is sent to the Google Gemini API.
+Gemini processes the content and generates a structured JSON object containing the questions, answer options, and detailed explanations.
+3.  Data Persistence & Embedding Indexing:
+The generated quiz and its questions are saved to the MongoDB Atlas database.
+Concurrently, each question is passed to the gemini-embedding-001 model to create a vector (numerical representation) of its semantic meaning.
+This vector, along with key metadata, is indexed using MongoDB Atlas Vector Search to facilitate rapid semantic retrieval.
+4.  Retrieval & Assessment:
+The user takes the quiz, and their responses are recorded in the quiz_histories collection.
+When searching, the user's query is also converted to a vector, which is used to perform a cosine similarity search against the indexed question vectors to find highly relevant material.
+
+#### 1.4. Organization Of Project Report
+This report is organized into six chapters:
+ Chapter 1 introduces the project, including the problem statement, objectives, scope, and report organization.
+ Chapter 2 presents the background study, existing system analysis, and review of relevant literature.
+ Chapter 3 describes system analysis and design, including tools, models, diagrams, and database schema.
+ Chapter 4 focuses on the implementation details of the system, covering both front-end and back-end components.
+ Chapter 5 provides the user manual, including system requirements, interface descriptions, and instructions.
+ Chapter 6 concludes the report with key findings, project limitations, and potential future enhancements.
+Chapter 2 : BACKGROUND
+2.1. Existing System Analysis
+To position QuizCraft effectively, a comparative analysis was conducted on several existing systems and common approaches for quiz creation and management. The current systems generally fall into three categories:
+
+#### 2.2. Supporting Literatures
+
+#### The design and development of QuizCraft are grounded in several key areas of academic and industry literature:
+2.2.1. Generative AI in Education
+The foundation of QuizCraft relies on the advancements in Large Language Models (LLMs). The literature supports the use of LLMs for automating educational tasks:
+Prompt Engineering: Studies demonstrate that LLMs, such as the Gemini family, can be reliably prompted to produce structured, high-quality output (e.g., JSON format) that adheres to specific pedagogical requirements (e.g., multiple-choice with distractors and explanations).
+Assessment Validity: The use of AI for question generation has been shown to rapidly increase the volume of available assessment items, allowing educators to focus more on validating the content and less on the creation process.
+2.2.2. Vector Embeddings and Semantic Search
+The inclusion of vector search is directly supported by the rapid evolution of vector databases and embedding models:
+Vector Space Models: The concept of converting text into high-dimensional vectors (embeddings) allows for the comparison of content based on meaning rather than keywords. The gemini-embedding-001 model provides a state-of-the-art method for generating these dense vectors.
+MongoDB Atlas Vector Search: Literature on modern database architectures highlights the efficiency of integrating vector search capabilities directly into the primary data store (MongoDB Atlas). This RAG (Retrieval-Augmented Generation) paradigm allows for accurate quiz retrieval by finding questions that are conceptually similar to a user's query, even if the exact keywords are different.
+2.2.3. Mobile-First Software Engineering
+The choice of the technology stack (React Native/Expo and Node.js) aligns with modern software development best practices:
+Cross-Platform Development: The use of React Native and Expo supports the literature on reducing development overhead and maintenance costs by targeting multiple mobile operating systems (iOS and Android) from a single codebase. This is crucial for maximizing reach in diverse educational environments.
+Microservices/Stateless Architecture: A Node.js/Express backend provides a scalable, stateless API, which is a recognized pattern in building high-performance, maintainable web services that can easily scale horizontally to handle a growing user base.
+Chapter 3 : SYSTEM ANALYSIS & DESIGN
+
+#### 3.1. Technology & Tools
+This project utilizes a modern, serverless-friendly technology stack to ensure scalability, performance, and cross-platform compatibility.
+3.2. Model & Diagram
+3.2.1. Model (Agile)
+The project development followed a Lightweight Agile Scrum model.
+Approach: Short 1–2week sprints were utilized.
+Benefits: This approach allowed for fast feedback through regular demos on
+
+##### devices/emulators and supported incremental releases. Key features like authentication, AI generation, and vector search were managed via a backlog
+
+##### 3.2.2. Use Case Diagram
+The Use Case Diagram illustrates the functional requirements of the system, showing the interactions between the main actors—Guest, Student, Teacher and Admin are core system functionalities.
+
+##### 3.2.3. Context Level Diagram
+The Context Level Diagram also known as DFD-0 provides a simple abstract view of the entire QuizCraft System and its interaction with external entities (Actors).
+3.2.4. ER Diagram
+The Entity-Relationship (ER) Diagram provides a visual representation of the project's database structure, detailing the entities and their relationships.
+Key Entities: The schema includes core collections such as users, quizzes, question_docs, quiz_histories, and quiz_embedding_chunks (crucial for vector search).
+Relationships: It shows one-to-many relationships (e.g., one user to many quizzes) and many-to-many relationships through junction tables (e.g., class_students linking users to classes).
+
+##### 3.2.5. Algorithms/Flowchart
+A core user-defined process is the AI Quiz Generation and Vector Embedding Algorithm.
+Algorithm for Quiz Generation and Vector Search Indexing:
+Input Ingestion: User inputs raw text or uploads a file (PDF/Image).
+Text Extraction: If a file is uploaded, extract the text using pdf-parse or Tesseract.js.
+AI Generation: Pass the extracted text and user parameters (type, difficulty, count) to the   Google Gemini model.
+Parse Output: Receive JSON output from Gemini containing question, answer_options, and explanation.
+Quiz Storage: Save the generated quiz and its questions to the MongoDB quizzes and question docs collections.
+Embedding Generation: For each question, generate a vector embedding using the gemini-embedding-001 model.
+Vector Indexing: Store the question embedding, along with metadata (quiz ID, topic, difficulty), in the quiz_embedding_chunks collection with a Vector Search index. This allows for semantic search using cosine similarity.
+3.3 Features, Functional and Non-functional Requirements
+Features
+AI Quiz Generation: Creates MCQ, True/False, or Short Answer quizzes from text, PDF, and image files.
+Semantic Search: Allows users to search for similar quizzes or questions using conceptual relevance, powered by vector embeddings.
+Role-Based Access: Distinct features for Guest, Student, Teacher, and Admin.
+Class Management: Teachers can create classes, assign quizzes, and track student progress.
+3.3.2 Functional Requirements
+Authentication and Roles: JWT-based login/signup with role-based permissions (guest, student, teacher, admin).
+Content Ingestion: Ability to upload PDF and image files, with text extraction.
+AI Quiz Generation: Generates quizzes with explanations and supports language and difficulty settings.
+Quiz Management: Create, view, and take quizzes, with answer submission and score computation.
+3.3.3 Non-functional Requirements
+Performance: Responsive UI; search and generation complete in a reasonable time.
+Scalability: Achieved via MongoDB Atlas and a stateless Node.js backend to handle growing data and users.
+Security: Enforced via JWT authentication, password hashing (bcrypt), and role-based access control.
+Usability: Simple flows, consistent design, and localization support for English/Bangla
+Chapter 4 : IMPLEMENTATION
+This chapter details the technical execution of the QuizCraft project, covering the client-side user interface (Front-End), the server-side logic and data management (Back-End), and the major functional components (Modules) developed to achieve the stated objectives.
+4.1. Interface Design/Front-End
+The Front-End of QuizCraft was developed using React Native (Expo) to ensure a dedicated, high-performance, and uniform mobile experience across both Android and iOS devices. The primary goal of the interface design was to ensure maximum usability for all user roles.
+Technical Implementation:
+a. Technology Stack: React Native with the Expo framework provided rapid development cycles and access to native device features.
+b. Design Philosophy: A clean, modern UI was adopted, featuring intuitive navigation, consistent card-and-list layouts for quizzes, and clear data visualization (charts) for analytics.
+c. Key Functionalities Implemented:
+User Flow Management: Handles multi-step processes like content upload, parameter selection (quiz type, difficulty), and the quiz-taking sequence.
+Data Handling: Implements a centralized API client for communication with the Node.js backend. It manages secure storage for the JWT authentication tokens and client-side input validation.
+Role-Based Views: Distinct screens were designed for each user role (Admin Dashboard, Teacher Home, Student Home) to display relevant features and data.
+Localization: Includes i18n support for dynamic language switching between English and Bengali, enhancing accessibility for local users.
+Core Interface Screens:
+The design focuses on distinct visual elements for key user journeys:
+AI Quiz Generation Screen: Simple input fields for raw text or file upload buttons, with toggles for quiz parameters (type, count).
+Assessment Interface: A clean view for taking quizzes, tracking time, and submitting answers.
+Analytics/Leaderboard: Uses charting libraries to visually represent student progress, scores, and class rankings.
+4.2. Back-End
+The Back - end serves as the core business logic and data management layer, implemented as a secure and scalable stateless API.
+Technology and Architecture:
+a. Server Framework: Node.js with Express was chosen for its non-blocking I/O model, making it ideal for scalable, concurrent API requests, especially for handling the latency of AI calls.
+b. Database: MongoDB Atlas (NoSQL) provides flexible schema management for user profiles, quiz structure, and history, adapting well to the project's evolving needs.
+c. Security: Implements JWT for authentication and authorization. All passwords are securely hashed using bcrypt.
+d.Core Responsibilities:
+Authentication & Authorization: Securely handles user registration and login, ensuring all API endpoints are protected by role-based access control.
+Content Ingestion: Manages file uploads and executes text extraction logic:
+Uses pdf-parse for text extraction from PDF documents.
+Uses Tesseract.js for Optical Character Recognition (OCR) on image uploads.
+AI & Embedding API Management: Serves as the intermediary for all interactions with Google’s services. It securely sends prompts to the Google Gemini model for generation and calls the gemini-embedding-001 model for vector creation.
+4.3. Modules
+The system is compartmentalized into several key functional modules to ensure separation of concerns, maintainability, and reusability.
+1. Authentication and Authorization Module
+Function: Manages all user identities, roles (Guest, Student, Teacher, Admin), and session control.
+Key Features: User registration, password reset, secure token generation, and middleware to enforce role-based permissions on API routes.
+2. AI Quiz Generation Module
+a.Function: The core intellectual property of the application.
+b.Key Features:
+Handles the entire flow from receiving extracted text to crafting the specific prompt for the Gemini model.
+Manages error handling and retries for external AI service calls.
+Parses the clean JSON output from Gemini and transforms it into the database schema format.
+3. Vector Search & Embedding Module
+a. Function: Enables the project’s semantic search capability.
+b. Key Features:
+Calls the gemini-embedding-001 model to generate a vector for every new or updated question.
+Manages the MongoDB Atlas Vector Search index on the quiz_embedding_chunks collection.
+Processes user search queries by vectorizing the query and running a cosine similarity search to find relevant questions.
+4. Class and Assessment Management Module
+Function: Facilitates the teacher-student interaction within defined groups.
+Key Features: Allows teachers to create and manage classes, assign quizzes to specific classes, and track student completion and performance. It allows students to join classes and take assigned quizzes.
+5. Analytics and Reporting Module
+Function: Processes user performance data for insights.
+Key Features: Calculates scores, tracks quiz history, generates data for the Leaderboard, and provides teachers and admins with aggregate performance reports.
+Chapter:5. USER MANUAL
+
+#### 5.1. System Requirement
+The following outlines the minimum hardware and software configurations necessary to successfully run and test the QuizCraft mobile application and its associated backend services.:
+
+##### 5.1.1. Hardware Requirement
+
+##### Client (Mobile App):
+CPU: Requires a Dual-Core Processor (1.5 GHz or higher).
+RAM: Minimum of 4GB GB RAM (4 GB recommended for a smoother user experience).
+Storage: Needs at least 2GB of free storage space.
+Network: A stable Wi-Fi or 4G LTE connection is essential for all API, AI, and database calls.
+Device: Any device running Android 8.0+ or iOS 13+.
+Server / Development Environment (Backend):
+CPU: A Quad-Core Processor (2.0 GHz or higher) is recommended.
+RAM: 8 GB RAM minimum (16 GB is recommended for concurrent processing of AI requests).
+Storage: Requires 10 GB of free space for Node.js, libraries, and MongoDB tools.
+Network: A high-speed internet connection (minimum 30 Mbps) for reliable service interaction.
+5.1.2. Software Requirement
+ Client (Mobile)
+Operating System: Android 8.0+ or iOS 13+
+Development Tools (Optional): Expo Go for local development and testing.
+ Server /Development
+Runtime Environment: Node.js 18+ and npm (Node Package Manager).
+Database: MongoDB Atlas account (the free tier is sufficient for testing).
+APIs: A valid Google Gemini API key is required for all AI generation and embedding services.
+Shell: PowerShell (Windows) or Bash (macOS / Linux) for command-line operations.
+ Libraries / Frameworks
+Frontend: React Native (Expo), React Navigation, Axios.
+Backend: Node.js, Express, JWT (JSON Web Tokens), bcrypt, Multer, pdf-parse, Tesseract.js.
+Vector Search: MongoDB Atlas Vector Search (using cosine similarity).
+Embeddings / AI Models: gemini-embedding-001 and Gemini 2.5 Pro / Flash.
+5.2. User Interfaces
+The QuizCraft application uses a role-based interface design, ensuring streamlined access to features for each user type.
+5.2.1. Panel A: Administrative and Setup Views
+This panel covers core entry and management screens:
+Welcome/Onboarding: Initial screen guiding users to start.
+Sign Up Screen: Allows new users to register and select their role.
+Admin Dashboard: The centralized hub for administrators, displaying system analytics and user management tools.
+Subscription Screen: Used to view and manage application subscription tiers.
+5.2.2. Panel B: Functional and Student/Teacher Views
+This panel covers the main operational screens:
+Generate Quiz Screen: The primary feature interface where users input content (text/file) and specify AI parameters (type, difficulty, count).
+Teacher Home/Class View: Allows teachers to manage classes, assign quizzes, and monitor student progress.
+Student Home: The student's hub for accessing assigned and personal quizzes, history, and the Semantic Search tool.
+Leaderboard: Displays student rankings based on scores or completed assessments.
+5.2.3. Login Credentials
+The following credentials can be used for testing the system's different user roles:
+Chapter 6 : CONCLUSION
+This final chapter summarizes the successful outcomes of the QuizCraft project, addresses the practical limitations encountered during development, and outlines viable directions for future expansion.
+6.1. Conclusion
+The development of QuizCraft successfully achieved its primary objective: creating a practical, scalable, and intelligent mobile solution for automating quiz creation and management. By integrating Google Gemini for high-quality content generation and MongoDB Atlas Vector Search for sophisticated semantic retrieval, the project has demonstrated a significant advancement over traditional, manual assessment methods.
+Key Findings:
+Efficiency: The system drastically reduces the time and effort required for educators to prepare new assessment material, converting content from text, PDFs, and images into structured quizzes within seconds.
+Relevance: The implementation of vector embeddings ensures that students and teachers can search for and retrieve questions based on conceptual meaning rather than simple keywords, improving the relevance of practice material.
+Scalability: The modern, serverless-friendly architecture built on React Native (Expo) and Node.js/Express ensures the application is highly performant and can scale horizontally to support a growing user base across different roles (Student, Teacher, Admin).
+QuizCraft offers a valuable tool to enhance both the efficiency of content creators and the quality of personalized practice for learners.
+6.2. Limitations
+While QuizCraft is a robust system, the project encountered several practical and technological constraints within the scope of this development cycle:
+AI Cost and Usage Limits: Relying heavily on external Google Gemini and embedding services introduces API usage costs. The free tier of these services, and even limited paid access, restricts the volume of content that can be processed and stored, particularly for large-scale, high-frequency usage by numerous users.
+Real-time Collaboration: The current version focuses on individual and class-level interactions. It does not support real-time collaborative quiz creation among multiple teachers or simultaneous editing of assessment materials.
+6.3. Future Works
+Based on the limitations and market opportunities, the following enhancements are proposed for future development phases:
+Adaptive Learning and Difficulty Scaling: Implement a feature where the system uses a student's performance history to dynamically adjust the difficulty of new questions generated or retrieved via search, providing a truly personalized adaptive learning path.
+Advanced Content Parsing: Integrate more sophisticated document parsing and layout analysis tools to improve the accuracy of text extraction from complex PDFs and images, potentially using more specialized AI vision models.
+Gamification and Incentives: Introduce elements of gamification, such as badges, streaks, and public challenges, to increase student engagement and motivation on the platform.
+Native Language Assessment: Expand the scope to include reliable quiz generation in more regional languages (beyond English and Bengali localization) and support for generating code-based questions in popular programming languages.
+Offline Access: Develop the ability for students to download quizzes and take them offline, with results syncing automatically once an internet connection is restored.
+References
+This section cites the theoretical foundations, academic literature regarding AI in education, and the technical documentation used to build the system.
+A. Academic & Literature References
+AI in Education (AIEd):
+Luckin, R., Holmes, W., Griffiths, M., & Forcier, L. B. (2016). Intelligence Unleashed: An Argument for AI in Education. Pearson.
+Zhai, X., et al. (2021). "A Review of Artificial Intelligence (AI) in Education from 2010 to 2020." Complexity, 2021, Article ID 8812542.
+Gamification & E-Learning:
+Deterding, S., et al. (2011). "From Game Design Elements to Gamefulness: Defining Gamification." Proceedings of the 15th International Academic MindTrek Conference.
+Kapp, K. M. (2012). The Gamification of Learning and Instruction: Game-based Methods and Strategies for Training and Education. Pfeiffer.
+Adaptive Learning Systems:
+Brusilovsky, P. (2001). "Adaptive Hypermedia." User Modeling and User-Adapted Interaction, 11(1-2), 87-110.
+B. Technical Documentation & Resources
+Frontend Technologies:
+React Native Documentation. (n.d.). Retrieved from https://reactnative.dev/docs/getting-started
+React Navigation. (n.d.). Retrieved from https://reactnavigation.org/
+Backend & Database:
+Node.js Documentation. (n.d.). Retrieved from https://nodejs.org/en/docs/
+Express.js API Reference. (n.d.). Retrieved from https://expressjs.com/
+MongoDB Manual & Vector Search. (n.d.). Retrieved from https://www.mongodb.com/docs/manual/
+Artificial Intelligence Integration:
+Google AI for Developers (Gemini API). (n.d.). Retrieved from https://ai.google.dev/docs
+LangChain Documentation. (n.d.). Retrieved from https://js.langchain.com/docs/ (If used for orchestration).
+APPENDIX
+The appendix provides supplementary technical details, data structures, and user guides that support the main report.
+Appendix A: Technology Stack
+Appendix B: Database Schema
+Below represents the NoSQL document structure used in MongoDB for this project.
+B.1 User Collection (users)
+JSON
+{
+"_id": "ObjectId('64b...01')",
+"username": "john_doe",
+"email": "mhmmithun1@gmail.com",
+"password_hash": "$2b$10$...",
+"role": "student",
+"xp_points": 1250,
+"created_at": "2025-01-15T10:00:00Z"
+}
+B.2 Quiz Collection (quizzes)
+JSON
+{
+"_id": "ObjectId('64b...02')",
+"title": "Introduction to AI",
+"category": "Computer Science",
+"generated_by_ai": true,
+"questions": [
+{
+"question_text": "What does NLP stand for?",
+"options": [
+"Natural Language Processing",
+"New Learning Process",
+"Network Level Protocol",
+"None of the above"
+],
+"correct_answer": "Natural Language Processing",
+"explanation": "NLP is a branch of AI that helps computers understand human language."
+}
+],
+"difficulty_level": "Medium"
+}
+Appendix C: API Endpoints
+List of key RESTful API routes developed for the backend system.
+C.1 Authentication
+POST /api/auth/register - Register a new user.
+POST /api/auth/login - Authenticate user and return JWT.
+C.2 Quiz Management
+GET /api/quizzes - Fetch all available quizzes.
+GET /api/quizzes/:id - Fetch specific quiz details.
+POST /api/quizzes/generate - (AI Feature) Trigger the AI to generate a new quiz based on a topic.
+C.3 User Progress
+POST /api/user/submit-score - Save quiz results.
+GET /api/user/leaderboard - Retrieve global rankings.
+Appendix D: Deployment & Installation Guide
+Instructions for setting up the development environment locally.
+D.1 Prerequisites
+Node.js (v18+) installed.
+MongoDB (Local or Atlas URI).
+Google Gemini API Key.
+D.2 Backend Setup
+Navigate to the backend directory: cd backend
+Install dependencies: npm install
+Configure .env file:
+PORT=5000
+MONGO_URI=mongodb+srv://...
+JWT_SECRET=your_secret_key
+GEMINI_API_KEY=your_google_ai_key
+Start the server: npm run dev
+D.3 Frontend Setup
+Navigate to the Frontend directory: cd frontend
+Installation dependencies: npm install
+Run the application: npx react-native run-android/npm start
+Appendix E: Intelligent Features Overview
+E.1 AI-Powered Question Generation
+The system utilizes a Large Language Model (LLM) to dynamically create questions. When a user requests a quiz on a specific topic (e.g., "React Native"), the backend sends a prompt to the AI model, which returns a structured JSON object containing the question, options, correct answer, and a detailed explanation.
+E.2 Performance Analysis
+The app tracks user error patterns. If a user consistently fails questions related to a specific tag (e.g., "Algorithms"), the system recommends learning resources specific to that weak point

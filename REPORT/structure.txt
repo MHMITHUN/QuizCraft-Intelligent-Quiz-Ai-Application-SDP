@@ -1,0 +1,85 @@
+Total lines: 1340
+64: \chapter{INTRODUCTION}
+66: \section{Problem Specification}
+80: \section{Objectives}
+85: \section{Flow of the Project}
+89: \subsection{Content Ingestion \& Extraction}
+96: \subsection{AI Processing \& Quiz Generation}
+103: \subsection{Data Persistence \& Embedding Indexing}
+111: \subsection{Retrieval \& Assessment}
+119: \chapter{BACKGROUND}
+121: \section{Existing System Analysis}
+123: \subsection{Traditional Manual Quiz Platforms}
+135: \subsection{Semi-automated Quiz Generators}
+147: \subsection{Enterprise Learning Management Systems (LMS)}
+159: \section{Supporting Literatures}
+163: \subsection{Generative AI in Education}
+171: \subsection{Vector Embeddings and Semantic Search}
+179: \subsection{Mobile-First Software Engineering}
+187: \chapter{SYSTEM ANALYSIS \& DESIGN}
+189: \section{Technology \& Tools}
+193: \subsection{Frontend Technologies}
+211: \subsection{Backend Technologies}
+233: \subsection{Development \& Deployment Tools}
+244: \section{Model \& Diagram}
+246: \subsection{Development Model (Agile)}
+263: \subsection{Use Case Diagram}
+282: \subsection{Context Level Diagram}
+293: \subsection{ER Diagram}
+308: \subsection{Algorithms/Flowchart}
+352: \section{Features, Functional and Non-functional Requirements}
+354: \subsection{Features}
+366: \subsection{Functional Requirements}
+379: \subsection{Non-functional Requirements}
+398: \chapter{IMPLEMENTATION}
+402: \section{Interface Design}
+507: \section{Back-End}
+511: \subsection{Technology and Architecture}
+540: \subsection{Core Responsibilities}
+560: \section{Modules}
+564: \subsection{Authentication and Authorization Module}
+577: \subsection{AI Quiz Generation Module}
+591: \subsection{Vector Search \& Embedding Module}
+604: \subsection{Class and Assessment Management Module}
+618: \subsection{Analytics and Reporting Module}
+632: \chapter{USER MANUAL}
+634: \section{System Requirement}
+638: \subsection{Hardware Requirement}
+671: \subsection{Software Requirement}
+725: \section{User Interfaces}
+729: \subsection{Panel A: Administrative and Setup Views}
+740: \subsection{Panel B: Functional and Student/Teacher Views}
+754: \subsection{Login Credentials}
+771: \section{Installation and Setup Guide}
+773: \subsection{Backend Setup}
+792: \subsection{Frontend Setup}
+804: \chapter{CONCLUSION}
+808: \section{Conclusion}
+812: \subsection{Key Findings}
+824: \section{Limitations}
+837: \section{Future Works}
+907: \chapter{Technology Stack Details}
+909: \section{Complete Dependency List}
+911: \subsection{Backend Dependencies}
+939: \subsection{Frontend Dependencies}
+964: \chapter{Database Schema}
+966: \section{Core Collections}
+968: \subsection{User Collection (users)}
+991: \subsection{Quiz Collection (quizzes)}
+1022: \subsection{Quiz Embedding Collection (quiz\_embedding\_chunks)}
+1040: \chapter{API Endpoints}
+1042: \section{Authentication Routes}
+1061: \section{Quiz Management Routes}
+1080: \section{Search Routes}
+1094: \section{Analytics Routes}
+1108: \section{Admin Routes}
+1124: \chapter{Deployment Guide}
+1126: \section{Prerequisites}
+1138: \section{Backend Deployment}
+1140: \subsection{Local Development Setup}
+1180: \subsection{Docker Deployment}
+1193: \section{Frontend Deployment}
+1195: \subsection{Local Development}
+1224: \section{Production Deployment}
+1226: \subsection{Backend (Node.js)}
+1230: \subsection{Frontend (React Native)}

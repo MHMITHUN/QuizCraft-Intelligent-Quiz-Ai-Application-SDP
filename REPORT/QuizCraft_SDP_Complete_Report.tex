@@ -1,0 +1,1307 @@
+\documentclass[12pt,a4paper]{report}
+
+% Essential packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{enumitem}  % FIXED: removed space
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{placeins}  % For \FloatBarrier
+\usepackage{pdfpages}  % For including PDF cover page
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\usepackage[labelsep=endash, labelfont=bf]{caption}
+\renewcommand{\figurename}{Fig.}
+
+% Graphics path
+\graphicspath{{extracted_images/}}
+
+% Page layout
+\geometry{
+    a4paper,
+    left=1.5in,
+    right=1in,
+    top=1in,
+    bottom=1in
+}
+
+% Prevent orphans and widows (single lines at top/bottom of page)
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Better spacing for lists
+\setlist{itemsep=3pt, topsep=6pt, partopsep=0pt, parsep=0pt}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=green,
+    pdftitle={QuizCraft - AI-Powered Quiz Generation System},
+    pdfauthor={Sumya Soma, Mahamudul Hasan},
+}
+
+% Code listing settings
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter and section formatting - compact spacing
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{15pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{20pt}{20pt}
+
+% Line spacing - use singlespacing for more compact layout
+\singlespacing
+
+% Adjust TOC spacing for compact appearance
+\setlength{\cftbeforechapskip}{8pt}
+\setlength{\cftbeforesecskip}{3pt}
+
+% Begin document
+\begin{document}
+
+% Include cover page from PDF
+\includepdf[pages=1]{SWE_COVER.pdf}
+
+% Reset page numbering for main document
+\setcounter{page}{1}
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project introduces \textbf{QuizCraft}, an AI-powered mobile application designed to automate the creation of high-quality, personalized quizzes from various content sources. The system directly addresses the significant challenges and inefficiencies of manual quiz preparation by enabling users—across Guest, Student, Teacher, and Admin roles—to upload raw text, PDF documents, or images, which are then instantly transformed into customizable multiple-choice, true/false, or short-answer assessments.
+
+The core technology stack utilizes \textbf{Google Gemini} for intelligent question and detailed explanation generation, ensuring educational accuracy and relevance. The application is built with \textbf{React Native (Expo)} for robust cross-platform mobile access and uses a \textbf{Node.js/Express} backend with \textbf{MongoDB Atlas} for data persistence. Critically, QuizCraft integrates \textbf{MongoDB Atlas Vector Search} and the \texttt{gemini-embedding-001} model to convert questions into vector embeddings. This implementation enables sophisticated semantic search, allowing users to retrieve highly relevant quiz content based on conceptual meaning rather than simple keyword matching.
+
+
+The implementation successfully delivered a secure, role-based system with specialized modules for AI generation, class management, and analytics. While the system's reliance on external AI APIs introduces limitations regarding usage costs and text extraction accuracy from low-quality images, QuizCraft provides a demonstrable, scalable solution that drastically reduces preparation time for educators and significantly enhances the quality and personalization of assessment practice for students. Future work will focus on adaptive learning features and advanced content parsing to further enhance the platform's value.
+
+% Table of contents
+\tableofcontents
+
+% List of figures
+\listoffigures
+
+% List of tables
+\listoftables
+
+% Main chapters
+\chapter{INTRODUCTION}
+
+\section{Problem Specification}
+
+The manual creation of high-quality quizzes is a time-consuming and labor-intensive process for educators and trainers. It requires significant subject matter expertise and careful design to ensure the questions are accurate and relevant.
+
+Existing assessment tools often face several limitations:
+
+\begin{itemize}[noitemsep]
+    \item They frequently lead to the reuse of outdated or generic material.
+    \item Students often struggle to find practice questions that are perfectly aligned with their specific course topics or desired difficulty levels.
+    \item Most current tools lack integrated AI capabilities for instant content transformation, possess poor mobile support, or fail to unify content, quizzes, and performance analytics into a single, cohesive workflow.
+\end{itemize}
+
+This project addresses the core challenge of inefficiency and lack of personalization in quiz creation, aiming to free up valuable time for educators and provide dynamic, relevant practice material for learners.
+
+\section{Objectives}
+
+The primary objectives of this project are:
+
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=4pt]
+    \item To develop an AI-powered system capable of generating quizzes from text, PDF documents, and images.
+    \item To enable semantic search of quiz content using vector embeddings for fast retrieval of related or similar questions.
+    \item To support multiple user roles (Guest, Student, Teacher, Admin) with appropriate permissions.
+    \item To provide students with personalized learning experiences through detailed explanations and analytics.
+    \item To design a scalable, secure, and mobile-friendly platform for quiz generation and practice.
+    \item To integrate modern technologies such as Google Gemini, MongoDB Vector Search, and React Native.
+\end{enumerate}
+
+\section{Flow of the Project}
+
+The QuizCraft project follows a defined technological flow, beginning with content ingestion and culminating in quiz storage and intelligent retrieval.
+
+\subsection{Content Ingestion \& Extraction}
+
+\begin{itemize}[noitemsep]
+    \item The user uploads content (Text, PDF, or Image) via the mobile interface.
+    \item For file uploads, the system uses parsers (\texttt{pdf-parse}) or Optical Character Recognition (OCR) (\texttt{Tesseract.js}) to extract the clean, readable text.
+\end{itemize}
+
+\subsection{AI Processing \& Quiz Generation}
+
+\begin{itemize}[noitemsep]
+    \item The extracted text, along with user-specified parameters (difficulty, type, question count), is sent to the Google Gemini API.
+    \item Gemini processes the content and generates a structured JSON object containing the questions, answer options, and detailed explanations.
+\end{itemize}
+
+\subsection{Data Persistence \& Embedding Indexing}
+
+\begin{itemize}[noitemsep]
+    \item The generated quiz is saved to the MongoDB \texttt{quizzes} collection.
+    \item Each question is vectorized using \texttt{gemini-embedding-001}.
+    \item The vector embedding (a 768-dimensional array) is stored in \texttt{quiz\_embedding\_chunks} with metadata.
+    \item MongoDB Atlas Vector Search indexes these embeddings for future semantic queries.
+\end{itemize}
+
+\subsection{Retrieval \& Assessment}
+
+\begin{itemize}[noitemsep]
+    \item Users can retrieve quizzes by semantic search or browse by category.
+    \item The system compares the query vector with stored embeddings using cosine similarity.
+    \item Users take quizzes, submit answers, and receive instant feedback with detailed explanations.
+\end{itemize}
+
+\section{Supporting Literatures}
+
+The design and development of QuizCraft are grounded in several key areas of academic and industry literature:
+
+\subsection{Generative AI in Education}
+
+The foundation of QuizCraft relies on the advancements in Large Language Models (LLMs). The literature supports the use of LLMs for automating educational tasks:
+
+\textbf{Prompt Engineering:} Studies demonstrate that LLMs, such as the Gemini family, can be reliably prompted to produce structured, high-quality output (e.g., JSON format) that adheres to specific pedagogical requirements (e.g., multiple-choice with distractors and explanations).
+
+\textbf{Assessment Validity:} The use of AI for question generation has been shown to rapidly increase the volume of available assessment items, allowing educators to focus more on validating the content and less on the creation process.
+
+\subsection{Vector Embeddings and Semantic Search}
+
+The inclusion of vector search is directly supported by the rapid evolution of vector databases and embedding models:
+
+\textbf{Vector Space Models:} The concept of converting text into high-dimensional vectors (embeddings) allows for the comparison of content based on meaning rather than keywords. The \texttt{gemini-embedding-001} model provides a state-of-the-art method for generating these dense vectors.
+
+\textbf{MongoDB Atlas Vector Search:} Literature on modern database architectures highlights the efficiency of integrating vector search capabilities directly into the primary data store (MongoDB Atlas). This RAG (Retrieval-Augmented Generation) paradigm allows for accurate quiz retrieval by finding questions that are conceptually similar to a user's query, even if the exact keywords are different.
+
+\subsection{Mobile-First Software Engineering}
+
+The choice of the technology stack (React Native/Expo and Node.js) aligns with modern software development best practices:
+
+\textbf{Cross-Platform Development:} The use of React Native and Expo supports the literature on reducing development overhead and maintenance costs by targeting multiple mobile operating systems (iOS and Android) from a single codebase. This is crucial for maximizing reach in diverse educational environments.
+
+\textbf{Microservices/Stateless Architecture:} A Node.js/Express backend provides a scalable, stateless API, which is a recognized pattern in building high-performance, maintainable web services that can easily scale horizontally to handle a growing user base.
+
+\chapter{BACKGROUND}
+
+\section{Existing System Analysis}
+
+\subsection{Traditional Manual Quiz Platforms}
+
+Most traditional quiz platforms rely on manual question creation, where educators or content developers must individually craft each question, answer option, and explanation. These systems include basic tools like Google Forms, Microsoft Forms, or standalone quiz software.
+
+\textbf{Limitations:}
+\begin{itemize}[noitemsep]
+    \item Time-intensive content creation
+    \item No automatic content extraction from documents
+    \item Limited semantic search capabilities
+    \item Requires significant manual effort for large question banks
+\end{itemize}
+
+\subsection{Semi-automated Quiz Generators}
+
+Some existing tools attempt to automate quiz generation using basic algorithms or simple NLP techniques. However, these often produce low-quality questions that lack depth and pedagogical value.
+
+\textbf{Limitations:}
+\begin{itemize}[noitemsep]
+    \item Poor question quality and relevance
+    \item Lack of detailed explanations
+    \item Limited to specific content formats
+    \item No personalization based on learner needs
+\end{itemize}
+
+\subsection{Enterprise Learning Management Systems (LMS)}
+
+Platforms like Moodle, Canvas, and Blackboard offer quiz modules but focus primarily on delivery rather than intelligent content generation.
+
+\textbf{Limitations:}
+\begin{itemize}[noitemsep]
+    \item Expensive licensing fees
+    \item Complex setup and maintenance
+    \item Limited mobile experience
+    \item No AI-powered generation or semantic search
+\end{itemize}
+
+\clearpage
+
+\chapter{SYSTEM ANALYSIS \& DESIGN}
+
+\section{Technology \& Tools}
+
+This project utilizes a modern, serverless-friendly technology stack to ensure scalability, performance, and cross-platform compatibility.
+
+\subsection{Frontend Technologies}
+
+\begin{table}[H]
+\centering
+\caption{Frontend Technology Stack}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Technology} & \textbf{Purpose} \\ \hline
+React Native (Expo) & Cross-platform mobile app development \\ \hline
+React Navigation & Screen navigation and routing \\ \hline
+Axios & HTTP client for API communication \\ \hline
+AsyncStorage & Local data persistence \\ \hline
+React Native Charts & Data visualization for analytics \\ \hline
+Expo Components & File picking, sharing, printing \\ \hline
+i18n & Multi-language support (English/Bangla) \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Backend Technologies}
+
+\begin{table}[H]
+\centering
+\caption{Backend Technology Stack}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Technology} & \textbf{Purpose} \\ \hline
+Node.js & JavaScript runtime environment \\ \hline
+Express.js & Web application framework \\ \hline
+MongoDB Atlas & Cloud-hosted NoSQL database \\ \hline
+Mongoose & MongoDB object modeling \\ \hline
+JWT & Token-based authentication \\ \hline
+bcrypt & Password hashing and encryption \\ \hline
+Multer & File upload handling \\ \hline
+pdf-parse & PDF text extraction \\ \hline
+Tesseract.js & OCR for image text extraction \\ \hline
+Google Gemini API & AI quiz generation \\ \hline
+gemini-embedding-001 & Vector embedding generation \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Development \& Deployment Tools}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Version Control:} Git \& GitHub
+    \item \textbf{Package Manager:} npm
+    \item \textbf{Development Tools:} Visual Studio Code, Expo CLI
+    \item \textbf{Testing Tools:} Expo Go, Android Emulator
+    \item \textbf{Containerization:} Docker, Docker Compose
+    \item \textbf{API Testing:} Postman, Thunder Client
+\end{itemize}
+
+\section{Model \& Diagram}
+
+\subsection{Development Model (Agile)}
+
+The project development followed a Lightweight Agile Scrum model.
+
+\textbf{Approach:} Short 1–2 week sprints were utilized.
+
+\textbf{Benefits:} This approach allowed for fast feedback through regular demos on devices/emulators and supported incremental releases. Key features like authentication, AI generation, and vector search were managed via a backlog and prioritized based on user value and technical dependencies.
+
+\textbf{Sprint Structure:}
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+    \item \textbf{Sprint Planning:} Define user stories and tasks
+    \item \textbf{Daily Standups:} Track progress and blockers
+    \item \textbf{Development:} Implement features and write tests
+    \item \textbf{Sprint Review:} Demo completed features
+    \item \textbf{Sprint Retrospective:} Improve processes
+\end{enumerate}
+
+\subsection{Use Case Diagram}
+
+The Use Case Diagram (Figure \ref{fig:usecase}) illustrates the functional requirements of the system, showing the interactions between the main actors—Guest, Student, Teacher, and Admin—and core system functionalities.
+
+\textbf{Key Use Cases:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Guest:} Browse public quizzes, take sample quizzes
+    \item \textbf{Student:} Generate quizzes, take assessments, view analytics, join classes
+    \item \textbf{Teacher:} Create classes, assign quizzes, monitor student progress
+    \item \textbf{Admin:} Manage users, configure system settings, view system analytics
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figure_9_1.jpeg}
+    \caption{Use Case Diagram showing system actors and interactions}
+    \label{fig:usecase}
+\end{figure}
+
+\subsection{Context Level Diagram}
+
+The Context Level Diagram (also known as DFD-0) provides a simple abstract view of the entire QuizCraft System and its interaction with external entities (Actors).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figure_9_2.jpeg}
+    \caption{Context Level Diagram (DFD-0)}
+    \label{fig:context}
+\end{figure}
+
+\subsection{ER Diagram}
+
+The Entity-Relationship (ER) Diagram provides a visual representation of the project's database structure, detailing the entities and their relationships.
+
+\textbf{Key Entities:} The schema includes core collections such as \texttt{users}, \texttt{quizzes}, \texttt{question\_docs}, \texttt{quiz\_histories}, and \texttt{quiz\_embedding\_chunks} (crucial for vector search).
+
+\textbf{Relationships:} It shows one-to-many relationships (e.g., one user to many quizzes) and many-to-many relationships through junction tables (e.g., \texttt{class\_students} linking users to classes).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figure_10_1.jpeg}
+    \caption{Entity-Relationship Diagram showing database schema}
+    \label{fig:er}
+\end{figure}
+
+\subsection{Algorithms/Flowchart}
+
+A core user-defined process is the AI Quiz Generation and Vector Embedding Algorithm shown in the following figures.
+
+\textbf{Algorithm for Quiz Generation and Vector Search Indexing:}
+
+\begin{enumerate}[label=Step \arabic*:, leftmargin=*, itemsep=4pt]
+    \item \textbf{Input Ingestion:} User inputs raw text or uploads a file (PDF/Image).
+    \item \textbf{Text Extraction:} If a file is uploaded, extract the text using \texttt{pdf-parse} or \texttt{Tesseract.js}.
+    \item \textbf{AI Generation:} Pass the extracted text and user parameters (type, difficulty, count) to the Google Gemini model.
+    \item \textbf{Parse Output:} Receive JSON output from Gemini containing question, \texttt{answer\_options}, and \texttt{explanation}.
+    \item \textbf{Quiz Storage:} Save the generated quiz and its questions to the MongoDB \texttt{quizzes} and \texttt{question\_docs} collections.
+    \item \textbf{Embedding Generation:} For each question, generate a vector embedding using the \texttt{gemini-embedding-001} model.
+    \item \textbf{Vector Indexing:} Store the question embedding, along with metadata (quiz ID, topic, difficulty), in the \texttt{quiz\_embedding\_chunks} collection with a Vector Search index.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figure_11_1.jpeg}
+    \caption{Quiz Generation Flowchart}
+    \label{fig:flowchart}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figure_11_2.jpeg}
+    \caption{Vector Embedding Process Flow}
+    \label{fig:embedding}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figure_11_3.jpeg}
+    \caption{User Authentication and Authorization Flow}
+    \label{fig:authflow}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figure_11_4.jpeg}
+    \caption{Database Schema and Relations Overview}
+    \label{fig:dbschema}
+\end{figure}
+
+\section{Features, Functional and Non-functional Requirements}
+
+\subsection{Features}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{AI Quiz Generation:} Creates MCQ, True/False, or Short Answer quizzes from text, PDF, and image files.
+    \item \textbf{Semantic Search:} Allows users to search for similar quizzes or questions using conceptual relevance, powered by vector embeddings.
+    \item \textbf{Role-Based Access:} Distinct features for Guest, Student, Teacher, and Admin.
+    \item \textbf{Class Management:} Teachers can create classes, assign quizzes, and track student progress.
+    \item \textbf{Analytics Dashboard:} Comprehensive performance tracking and visualization.
+    \item \textbf{Multi-language Support:} English and Bangla localization.
+    \item \textbf{Gamification:} XP points, achievements, and leaderboards.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\begin{enumerate}[label=FR-\arabic*:, leftmargin=*, itemsep=4pt]
+    \item \textbf{Authentication and Roles:} JWT-based login/signup with role-based permissions (guest, student, teacher, admin).
+    \item \textbf{Content Ingestion:} Ability to upload PDF and image files, with text extraction.
+    \item \textbf{AI Quiz Generation:} Generates quizzes with explanations and supports language and difficulty settings.
+    \item \textbf{Quiz Management:} Create, view, and take quizzes, with answer submission and score computation.
+    \item \textbf{Class Management:} Create and manage classes, enroll students, assign quizzes.
+    \item \textbf{Search Functionality:} Vector-based semantic search for finding relevant quizzes.
+    \item \textbf{Analytics:} Track user performance, generate reports, display leaderboards.
+    \item \textbf{Notifications:} In-app notifications for quiz assignments, achievements, and updates.
+\end{enumerate}
+
+\subsection{Non-functional Requirements}
+
+\begin{enumerate}[label=NFR-\arabic*:, leftmargin=*, itemsep=4pt]
+    \item \textbf{Performance:} Responsive UI; search and generation complete in reasonable time ($<$ 10 seconds for quiz generation).
+    \item \textbf{Scalability:} Achieved via MongoDB Atlas and a stateless Node.js backend to handle growing data and users.
+    \item \textbf{Security:} Enforced via JWT authentication, password hashing (bcrypt), and role-based access control.
+    \item \textbf{Usability:} Simple flows, consistent design, and localization support for English/Bangla.
+    \item \textbf{Reliability:} 99\% uptime for backend services, error handling for AI API failures.
+    \item \textbf{Maintainability:} Modular code structure, comprehensive documentation, version control.
+    \item \textbf{Compatibility:} Support for Android 8.0+ and iOS 13+.
+\end{enumerate}
+
+\clearpage
+
+
+\chapter{IMPLEMENTATION}
+
+This chapter details the technical execution of the QuizCraft project, covering the client-side user interface (Front-End), the server-side logic and data management (Back-End), and the major functional components (Modules) developed to achieve the stated objectives.
+
+\section{Interface Design}
+
+The user interface was designed to be intuitive, responsive, and accessible. The following figures demonstrate the key screens of the application.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_1.jpeg}
+        \caption{Welcome Screen}
+        \label{fig:welcome}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_2.jpeg}
+        \caption{Sign Up}
+        \label{fig:signup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_3.jpeg}
+        \caption{Admin Dashboard}
+        \label{fig:admin_dash}
+    \end{subfigure}
+    
+    \vspace{1em}
+    
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_4.jpeg}
+        \caption{Subscription}
+        \label{fig:sub}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_5.jpeg}
+        \caption{Generate Quiz}
+        \label{fig:gen_quiz}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_16_6.jpeg}
+        \caption{Teacher Home}
+        \label{fig:teacher}
+    \end{subfigure}
+    \caption{User Interface - Authentication and Core Features}
+    \label{fig:ui_grid_1}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_17_1.jpeg}
+        \caption{Student Home}
+        \label{fig:student}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_17_2.jpeg}
+        \caption{Leaderboard}
+        \label{fig:leaderboard}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_17_3.jpeg}
+        \caption{Quiz Taking}
+        \label{fig:quiz_taking}
+    \end{subfigure}
+    
+    \vspace{1em}
+    
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_18_1.jpeg}
+        \caption{Analytics Dashboard}
+        \label{fig:analytics}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_18_2.jpeg}
+        \caption{Results Screen}
+        \label{fig:results}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure_18_3.jpeg}
+        \caption{Performance Charts}
+        \label{fig:charts}
+    \end{subfigure}
+    \caption{User Interface - Student Features and Analytics}
+    \label{fig:ui_grid_2}
+\end{figure}
+
+
+\section{Back-End}
+
+The Back-end serves as the core business logic and data management layer, implemented as a secure and scalable stateless API.
+
+\subsection{Technology and Architecture}
+
+\subsubsection{Server Framework}
+
+Node.js with Express was chosen for its non-blocking I/O model, making it ideal for scalable, concurrent API requests, especially for handling the latency of AI calls.
+
+\subsubsection{Database}
+
+MongoDB Atlas (NoSQL) provides flexible schema management for user profiles, quiz structure, and history, adapting well to the project's evolving needs. The database includes:
+
+\begin{itemize}[noitemsep]
+    \item 23 data models/collections
+    \item Vector search indexing for semantic retrieval
+    \item Optimized indexes for frequently queried fields
+    \item Automatic backup and replication
+\end{itemize}
+
+\subsubsection{Security}
+
+Implements JWT for authentication and authorization. All passwords are securely hashed using bcrypt with salt rounds. Additional security measures include:
+
+\begin{itemize}[noitemsep]
+    \item Helmet.js for secure HTTP headers
+    \item CORS configuration for cross-origin requests
+    \item Rate limiting to prevent abuse
+    \item Input validation using express-validator
+    \item Environment variable protection
+\end{itemize}
+
+\subsection{Core Responsibilities}
+
+\subsubsection{Authentication \& Authorization}
+
+Securely handles user registration and login, ensuring all API endpoints are protected by role-based access control. Implements middleware for token verification and role checking.
+
+\subsubsection{Content Ingestion}
+
+Manages file uploads and executes text extraction logic:
+\begin{itemize}[noitemsep]
+    \item Uses \texttt{pdf-parse} for text extraction from PDF documents.
+    \item Uses \texttt{Tesseract.js} for Optical Character Recognition (OCR) on image uploads.
+    \item Supports multiple file formats with size limitations
+    \item Implements file validation and sanitization
+\end{itemize}
+
+\subsubsection{AI \& Embedding API Management}
+
+Serves as the intermediary for all interactions with Google's services. It securely sends prompts to the Google Gemini model for generation and calls the \texttt{gemini-embedding-001} model for vector creation. Includes retry logic and error handling for API failures.
+
+\section{Modules}
+
+The system is compartmentalized into several key functional modules to ensure separation of concerns, maintainability, and reusability.
+
+\subsection{Authentication and Authorization Module}
+
+\textbf{Function:} Manages all user identities, roles (Guest, Student, Teacher, Admin), and session control.
+
+\textbf{Key Features:}
+\begin{itemize}[noitemsep]
+    \item User registration with email verification
+    \item Password reset functionality
+    \item Secure token generation and refresh
+    \item Middleware to enforce role-based permissions on API routes
+    \item Guest access with limited permissions
+\end{itemize}
+
+\subsection{AI Quiz Generation Module}
+
+\textbf{Function:} The core intellectual property of the application.
+
+\textbf{Key Features:}
+\begin{itemize}[noitemsep]
+    \item Handles the entire flow from receiving extracted text to crafting the specific prompt for the Gemini model.
+    \item Manages error handling and retries for external AI service calls.
+    \item Parses the clean JSON output from Gemini and transforms it into the database schema format.
+    \item Supports multiple question types (MCQ, True/False, Short Answer)
+    \item Configurable difficulty levels and question counts
+    \item Quality validation of generated content
+\end{itemize}
+
+\subsection{Vector Search \& Embedding Module}
+
+\textbf{Function:} Enables the project's semantic search capability.
+
+\textbf{Key Features:}
+\begin{itemize}[noitemsep]
+    \item Calls the \texttt{gemini-embedding-001} model to generate a vector for every new or updated question.
+    \item Manages the MongoDB Atlas Vector Search index on the \texttt{quiz\_embedding\_chunks} collection.
+    \item Processes user search queries by vectorizing the query and running a cosine similarity search to find relevant questions.
+    \item Implements efficient batching for embedding generation
+    \item Provides similarity rankings and relevance scores
+\end{itemize}
+
+\subsection{Class and Assessment Management Module}
+
+\textbf{Function:} Facilitates the teacher-student interaction within defined groups.
+
+\textbf{Key Features:}
+\begin{itemize}[noitemsep]
+    \item Allows teachers to create and manage classes
+    \item Assign quizzes to specific classes
+    \item Track student completion and performance
+    \item Allows students to join classes using class codes
+    \item Take assigned quizzes and view feedback
+    \item Implements deadline management for assignments
+\end{itemize}
+
+\subsection{Analytics and Reporting Module}
+
+\textbf{Function:} Processes user performance data for insights.
+
+\textbf{Key Features:}
+\begin{itemize}[noitemsep]
+    \item Calculates scores and statistics
+    \item Tracks quiz history with detailed attempt records
+    \item Generates data for the Leaderboard
+    \item Provides teachers and admins with aggregate performance reports
+    \item Identifies knowledge gaps and weak areas
+    \item Generates visual charts and graphs
+\end{itemize}
+
+\chapter{USER MANUAL}
+
+\section{System Requirement}
+
+The following outlines the minimum hardware and software configurations necessary to successfully run and test the QuizCraft mobile application and its associated backend services.
+
+\subsection{Hardware Requirement}
+
+\subsubsection{Client (Mobile App)}
+
+\begin{table}[H]
+\centering
+\caption{Client Hardware Requirements}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Requirement} \\ \hline
+CPU & Dual-Core Processor (1.5 GHz or higher) \\ \hline
+RAM & Minimum 4GB (6GB recommended) \\ \hline
+Storage & At least 2GB free space \\ \hline
+Network & Stable Wi-Fi or 4G LTE connection \\ \hline
+Device & Android 8.0+ or iOS 13+ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Server / Development Environment (Backend)}
+
+\begin{table}[H]
+\centering
+\caption{Server Hardware Requirements}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Requirement} \\ \hline
+CPU & Quad-Core Processor (2.0 GHz or higher) \\ \hline
+RAM & 8GB minimum (16GB recommended) \\ \hline
+Storage & 10GB free space \\ \hline
+Network & High-speed internet (minimum 30 Mbps) \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Software Requirement}
+
+\subsubsection{Client (Mobile)}
+
+\begin{itemize}[noitemsep]
+    \item Operating System: Android 8.0+ or iOS 13+
+    \item Development Tools (Optional): Expo Go for local development and testing
+\end{itemize}
+
+\subsubsection{Server / Development}
+
+\begin{itemize}[noitemsep]
+    \item Runtime Environment: Node.js 18+ and npm (Node Package Manager)
+    \item Database: MongoDB Atlas account (free tier sufficient for testing)
+    \item APIs: Valid Google Gemini API key for AI generation and embedding services
+    \item Shell: PowerShell (Windows) or Bash (macOS / Linux)
+    \item Docker: For containerized deployment (optional)
+\end{itemize}
+
+\subsubsection{Libraries / Frameworks}
+
+\textbf{Frontend:}
+\begin{itemize}[noitemsep]
+    \item React Native (Expo 54.x)
+    \item React Navigation 6.x
+    \item Axios
+    \item AsyncStorage
+    \item React Native Charts
+\end{itemize}
+
+\textbf{Backend:}
+\begin{itemize}[noitemsep]
+    \item Express.js
+    \item Mongoose
+    \item JWT (JSON Web Tokens)
+    \item bcrypt
+    \item Multer
+    \item pdf-parse
+    \item Tesseract.js
+    \item @google/generative-ai
+\end{itemize}
+
+\textbf{Vector Search:}
+\begin{itemize}[noitemsep]
+    \item MongoDB Atlas Vector Search (cosine similarity)
+    \item gemini-embedding-001
+\end{itemize}
+
+\textbf{AI Models:}
+\begin{itemize}[noitemsep]
+    \item Gemini 1.5 Pro / Flash
+    \item gemini-embedding-001
+\end{itemize}
+
+\section{User Interfaces}
+
+The QuizCraft application uses a role-based interface design, ensuring streamlined access to features for each user type. The interface screenshots in Figures \ref{fig:welcome} through \ref{fig:charts} demonstrate the comprehensive user experience across different roles and functionalities.
+
+\subsection{Panel A: Administrative and Setup Views}
+
+This panel covers core entry and management screens (see Figures \ref{fig:welcome} - \ref{fig:subscription}):
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Welcome/Onboarding:} Initial screen guiding users to start with app features and benefits.
+    \item \textbf{Sign Up Screen:} Allows new users to register and select their role (Student/Teacher).
+    \item \textbf{Admin Dashboard:} The centralized hub for administrators, displaying system analytics, user management tools, and system settings.
+    \item \textbf{Subscription Screen:} Used to view and manage application subscription tiers and usage limits.
+\end{itemize}
+
+\subsection{Panel B: Functional and Student/Teacher Views}
+
+This panel covers the main operational screens (see Figures \ref{fig:genquiz} - \ref{fig:charts}):
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Generate Quiz Screen:} The primary feature interface where users input content (text/file) and specify AI parameters (type, difficulty, count).
+    \item \textbf{Teacher Home/Class View:} Allows teachers to manage classes, assign quizzes, and monitor student progress with detailed analytics.
+    \item \textbf{Student Home:} The student's hub for accessing assigned and personal quizzes, history, and the Semantic Search tool.
+    \item \textbf{Quiz Taking Interface:} Clean assessment view with timer, question navigation, and answer selection.
+    \item \textbf{Results Screen:} Detailed quiz results showing score, correct/incorrect answers, and explanations.
+    \item \textbf{Leaderboard:} Displays student rankings based on scores or completed assessments, with filtering options.
+    \item \textbf{Analytics Dashboard:} Visual representation of performance metrics with charts and graphs.
+\end{itemize}
+
+\subsection{Login Credentials}
+
+The following credentials can be used for testing the system's different user roles:
+
+\begin{table}[H]
+\centering
+\caption{Test User Credentials}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Role} & \textbf{Email} & \textbf{Password} \\ \hline
+Admin & admin@quizcraft.com & Admin@123 \\ \hline
+Teacher & teacher@quizcraft.com & Teacher@123 \\ \hline
+Student & student@quizcraft.com & Student@123 \\ \hline
+Guest & - & (Click "Continue as Guest") \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Installation and Setup Guide}
+
+\subsection{Backend Setup}
+
+\begin{enumerate}[noitemsep]
+    \item Navigate to the backend directory: \texttt{cd backend}
+    \item Install dependencies: \texttt{npm install}
+    \item Configure \texttt{.env} file with required environment variables:
+    \begin{itemize}[noitemsep]
+        \item \texttt{PORT=5000}
+        \item \texttt{MONGODB\_URI=your\_mongodb\_atlas\_uri}
+        \item \texttt{JWT\_SECRET=your\_secret\_key}
+        \item \texttt{GEMINI\_API\_KEY=your\_gemini\_api\_key}
+        \item \texttt{GEMINI\_MODEL=gemini-1.5-pro}
+        \item \texttt{EMBEDDING\_MODEL=gemini-embedding-001}
+    \end{itemize}
+    \item Run database setup script: \texttt{npm run setup-db}
+    \item Seed admin user: \texttt{npm run seed}
+    \item Start the server: \texttt{npm run dev}
+\end{enumerate}
+
+\subsection{Frontend Setup}
+
+\begin{enumerate}[noitemsep]
+    \item Navigate to the frontend directory: \texttt{cd frontend}
+    \item Install dependencies: \texttt{npm install}
+    \item Configure API endpoint in environment/config file
+    \item Start the application: \texttt{npm start}
+    \item For Android: \texttt{npm run android}
+    \item For iOS: \texttt{npm run ios}
+    \item For web: \texttt{npm run web}
+\end{enumerate}
+
+\chapter{CONCLUSION}
+
+This final chapter summarizes the successful outcomes of the QuizC raft project, addresses the practical limitations encountered during development, and outlines viable directions for future expansion.
+
+\section{Conclusion}
+
+The development of QuizCraft successfully achieved its primary objective: creating a practical, scalable, and intelligent mobile solution for automating quiz creation and management. By integrating Google Gemini for high-quality content generation and MongoDB Atlas Vector Search for sophisticated semantic retrieval, the project has demonstrated a significant advancement over traditional, manual assessment methods.
+
+\subsection{Key Findings}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Efficiency:} The system drastically reduces the time and effort required for educators to prepare new assessment material, converting content from text, PDFs, and images into structured quizzes within seconds.
+    \item \textbf{Relevance:} The implementation of vector embeddings ensures that students and teachers can search for and retrieve questions based on conceptual meaning rather than simple keywords, improving the relevance of practice material.
+    \item \textbf{Scalability:} The modern, serverless-friendly architecture built on React Native (Expo) and Node.js/Express ensures the application is highly performant and can scale horizontally to support a growing user base across different roles (Student, Teacher, Admin).
+    \item \textbf{User Adoption:} The role-based interface design and cross-platform compatibility enable easy adoption by diverse user groups.
+    \item \textbf{Educational Impact:} Automated quiz generation with detailed explanations enhances learning outcomes and provides personalized practice opportunities.
+\end{itemize}
+
+QuizCraft offers a valuable tool to enhance both the efficiency of content creators and the quality of personalized practice for learners.
+
+\section{Limitations}
+
+While QuizCraft is a robust system, the project encountered several practical and technological constraints within the scope of this development cycle:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{AI Cost and Usage Limits:} Relying heavily on external Google Gemini and embedding services introduces API usage costs. The free tier of these services, and even limited paid access, restricts the volume of content that can be processed and stored, particularly for large-scale, high-frequency usage by numerous users.
+    \item \textbf{Text Extraction Accuracy:} While OCR technology (Tesseract.js) works well for high-quality images, it may struggle with handwritten notes, low-resolution scans, or complex formatting. PDF extraction quality depends on the document's structure and encoding.
+    \item \textbf{AI Response Variability:} Although Gemini produces high-quality output, occasional inconsistencies in question difficulty or relevance may occur, requiring manual review for critical assessments.
+    \item \textbf{Real-time Collaboration:} The current version focuses on individual and class-level interactions. It does not support real-time collaborative quiz creation among multiple teachers or simultaneous editing of assessment materials.
+    \item \textbf{Offline Functionality:} The application requires a stable internet connection for AI generation and vector search. Offline quiz-taking is not currently supported.
+    \item \textbf{Limited Advanced Analytics:} While basic performance tracking is available, more sophisticated learning analytics and predictive modeling are not yet implemented.
+\end{itemize}
+
+\section{Future Works}
+
+Based on the limitations and market opportunities, the following enhancements are proposed for future development phases:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Adaptive Learning and Difficulty Scaling:} Implement a feature where the system uses a student's performance history to dynamically adjust the difficulty of new questions generated or retrieved via search, providing a truly personalized adaptive learning path.
+    
+    \item \textbf{Advanced Content Parsing:} Integrate more sophisticated document parsing and layout analysis tools to improve the accuracy of text extraction from complex PDFs and images, potentially using more specialized AI vision models.
+    
+    \item \textbf{Gamification and Incentives:} Introduce elements of gamification, such as badges, streaks, and public challenges, to increase student engagement and motivation on the platform.
+    
+    \item \textbf{Native Language Assessment:} Expand the scope to include reliable quiz generation in more regional languages (beyond English and Bengali localization) and support for generating code-based questions in popular programming languages.
+    
+    \item \textbf{Offline Access:} Develop the ability for students to download quizzes and take them offline, with results syncing automatically once an internet connection is restored.
+    
+    \item \textbf{Real-time Collaboration:} Enable multiple teachers to collaborate on quiz creation and editing in real-time, similar to Google Docs.
+    
+    \item \textbf{Advanced Analytics and ML:} Implement machine learning models to predict student performance, identify at-risk learners, and provide personalized recommendations.
+    
+    \item \textbf{Integration with LMS:} Develop plugins and APIs to integrate QuizCraft with popular Learning Management Systems like Moodle, Canvas, and Blackboard.
+    
+    \item \textbf{Voice-based Quiz Taking:} Add support for voice input for answers, making the platform more accessible.
+    
+    \item \textbf{Blockchain Certificates:} Issue blockchain-based certificates for completed assessments to ensure authenticity and prevent fraud.
+\end{enumerate}
+
+% References
+\begin{thebibliography}{99}
+
+\bibitem{luckin2016}
+Luckin, R., Holmes, W., Griffiths, M., \& Forcier, L. B. (2016). \textit{Intelligence Unleashed: An Argument for AI in Education}. Pearson.
+
+\bibitem{zhai2021}
+Zhai, X., et al. (2021). ``A Review of Artificial Intelligence (AI) in Education from 2010 to 2020.'' \textit{Complexity}, 2021, Article ID 8812542.
+
+\bibitem{deterding2011}
+Deterding, S., et al. (2011). ``From Game Design Elements to Gamefulness: Defining Gamification.'' \textit{Proceedings of the 15th International Academic MindTrek Conference}.
+
+\bibitem{kapp2012}
+Kapp, K. M. (2012). \textit{The Gamification of Learning and Instruction: Game-based Methods and Strategies for Training and Education}. Pfeiffer.
+
+\bibitem{brusilovsky2001}
+Brusilovsky, P. (2001). ``Adaptive Hypermedia.'' \textit{User Modeling and User-Adapted Interaction}, 11(1-2), 87-110.
+
+\bibitem{reactnative}
+React Native Documentation. (n.d.). Retrieved from \url{https://reactnative.dev/docs/getting-started}
+
+\bibitem{reactnavigation}
+React Navigation. (n.d.). Retrieved from \url{https://reactnavigation.org/}
+
+\bibitem{nodejs}
+Node.js Documentation. (n.d.). Retrieved from \url{https://nodejs.org/en/docs/}
+
+\bibitem{express}
+Express.js API Reference. (n.d.). Retrieved from \url{https://expressjs.com/}
+
+\bibitem{mongodb}
+MongoDB Manual \& Vector Search. (n.d.). Retrieved from \url{https://www.mongodb.com/docs/manual/}
+
+\bibitem{gemini}
+Google AI for Developers (Gemini API). (n.d.). Retrieved from \url{https://ai.google.dev/docs}
+
+\subsection{Backend Dependencies}
+
+\begin{table}[H]
+\centering
+\caption{Backend npm Packages}
+\begin{tabular}{|l|p{7cm}|}
+\hline
+\textbf{Package} & \textbf{Purpose} \\ \hline
+@google/generative-ai & Google Gemini AI integration \\ \hline
+axios & HTTP client for external API calls \\ \hline
+bcryptjs & Password hashing and encryption \\ \hline
+compression & Response compression middleware \\ \hline
+cors & Cross-Origin Resource Sharing \\ \hline
+dotenv & Environment variable management \\ \hline
+express & Web application framework \\ \hline
+express-rate-limit & API rate limiting \\ \hline
+express-validator & Input validation \\ \hline
+helmet & Security headers \\ \hline
+jsonwebtoken & JWT token generation and verification \\ \hline
+mongoose & MongoDB object modeling \\ \hline
+morgan & HTTP request logger \\ \hline
+multer & File upload handling \\ \hline
+nodemailer & Email sending functionality \\ \hline
+pdf-parse & PDF text extraction \\ \hline
+tesseract.js & OCR for image text extraction \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Frontend Dependencies}
+
+\begin{table}[H]
+\centering
+\caption{Frontend npm Packages}
+\begin{tabular}{|l|p{7cm}|}
+\hline
+\textbf{Package} & \textbf{Purpose} \\ \hline
+expo & React Native development framework \\ \hline
+react & Core React library \\ \hline
+react-native & Mobile app framework \\ \hline
+@react-navigation/native & Navigation library \\ \hline
+@react-navigation/stack & Stack navigation \\ \hline
+@react-navigation/bottom-tabs & Tab navigation \\ \hline
+axios & HTTP client for API calls \\ \hline
+@react-native-async-storage/async-storage & Local data storage \\ \hline
+react-native-chart-kit & Chart and graph visualization \\ \hline
+expo-document-picker & Document selection \\ \hline
+expo-file-system & File system access \\ \hline
+expo-sharing & File sharing functionality \\ \hline
+expo-print & PDF generation and printing \\ \hline
+react-native-svg & SVG support \\ \hline
+\end{tabular}
+\end{table}
+
+\chapter{Database Schema}
+
+\section{Core Collections}
+
+\subsection{User Collection (users)}
+
+\begin{lstlisting}[language=json, caption=User Schema]
+{
+  "_id": "ObjectId('64b...01')",
+  "username": "john_doe",
+  "email": "mhmmithun1@gmail.com",
+  "password_hash": "$2b$10$...",
+  "role": "student",
+  "xp_points": 1250,
+  "created_at": "2025-01-15T10:00:00Z",
+  "profile": {
+    "full_name": "John Doe",
+    "avatar_url": "https://...",
+    "bio": "Passionate learner"
+  },
+  "settings": {
+    "language": "en",
+    "notifications_enabled": true
+  }
+}
+\end{lstlisting}
+
+\subsection{Quiz Collection (quizzes)}
+
+\begin{lstlisting}[language=json, caption=Quiz Schema]
+{
+  "_id": "ObjectId('64b...02')",
+  "title": "Introduction to AI",
+  "description": "Comprehensive quiz on AI basics",
+  "category": "Computer Science",
+  "tags": ["AI", "Machine Learning", "Basics"],
+  "generated_by_ai": true,
+  "creator_id": "ObjectId('64b...01')",
+  "questions": [
+    {
+      "question_text": "What does NLP stand for?",
+      "type": "multiple_choice",
+      "options": [
+        "Natural Language Processing",
+        "New Learning Process",
+        "Network Level Protocol",
+        "None of the above"
+      ],
+      "correct_answer": "Natural Language Processing",
+      "explanation": "NLP is a branch of AI..."
+    }
+  ],
+  "difficulty_level": "Medium",
+  "is_public": true,
+  "created_at": "2025-01-15T10:00:00Z"
+}
+\end{lstlisting}
+
+\subsection{Quiz Embedding Collection (quiz\_embedding\_chunks)}
+
+\begin{lstlisting}[language=json, caption=Quiz Embedding Schema]
+{
+  "_id": "ObjectId('64b...03')",
+  "quiz_id": "ObjectId('64b...02')",
+  "question_id": "ObjectId('64b...04')",
+  "text": "What does NLP stand for?",
+  "embedding": [0.123, -0.456, ...],
+  "metadata": {
+    "topic": "AI Fundamentals",
+    "difficulty": "Medium",
+    "category": "Computer Science"
+  },
+  "created_at": "2025-01-15T10:00:00Z"
+}
+\end{lstlisting}
+
+\chapter{API Endpoints}
+
+\section{Authentication Routes}
+
+\begin{table}[H]
+\centering
+\caption{Authentication API Endpoints}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+POST & /api/auth/register & Register a new user \\ \hline
+POST & /api/auth/login & Authenticate user and return JWT \\ \hline
+POST & /api/auth/guest-access & Temporary guest login \\ \hline
+GET & /api/auth/me & Fetch logged-in user details \\ \hline
+POST & /api/auth/logout & Logout current user \\ \hline
+POST & /api/auth/refresh-token & Refresh JWT token \\ \hline
+POST & /api/auth/forgot-password & Initiate password reset \\ \hline
+POST & /api/auth/reset-password & Complete password reset \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Quiz Management Routes}
+
+\begin{table}[H]
+\centering
+\caption{Quiz Management API Endpoints}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+GET & /api/quiz & Browse all quizzes \\ \hline
+GET & /api/quiz/:id & Fetch single quiz details \\ \hline
+POST & /api/quiz/generate-from-text & Generate quiz from text \\ \hline
+POST & /api/quiz/upload-and-generate & Upload file and generate quiz \\ \hline
+POST & /api/quiz/:id/submit & Submit quiz answers \\ \hline
+PUT & /api/quiz/:id & Update quiz details \\ \hline
+DELETE & /api/quiz/:id & Delete a quiz \\ \hline
+GET & /api/quiz/my-quizzes & Fetch user's created quizzes \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Search Routes}
+
+\begin{table}[H]
+\centering
+\caption{Search API Endpoints}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+GET & /api/search/similar?query= & Find similar quizzes using vector search \\ \hline
+GET & /api/search/by-category & Search by category \\ \hline
+GET & /api/search/by-tags & Search by tags \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Analytics Routes}
+
+\begin{table}[H]
+\centering
+\caption{Analytics API Endpoints}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+GET & /api/analytics/my-stats & Personal analytics dashboard \\ \hline
+GET & /api/analytics/leaderboard & Global leaderboard \\ \hline
+GET & /api/analytics/class/:id/stats & Class performance statistics \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Admin Routes}
+
+\begin{table}[H]
+\centering
+\caption{Admin API Endpoints}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+GET & /api/admin/users & Manage all users \\ \hline
+PUT & /api/admin/users/:id/role & Update user role \\ \hline
+GET & /api/admin/system-stats & System-wide statistics \\ \hline
+PUT & /api/admin/settings & Update system settings \\ \hline
+DELETE & /api/admin/users/:id & Delete user account \\ \hline
+\end{tabular}
+\end{table}
+
+\chapter{Deployment Guide}
+
+\section{Prerequisites}
+
+Before starting the installation, ensure you have the following:
+
+\begin{itemize}[noitemsep]
+    \item Node.js version 18 or higher
+    \item MongoDB Atlas account (or local MongoDB instance)
+    \item Google Gemini API Key
+    \item Git for version control
+    \item Code editor (VS Code recommended)
+\end{itemize}
+
+\section{Backend Deployment}
+
+\subsection{Local Development Setup}
+
+\begin{enumerate}[noitemsep]
+    \item Clone the repository:
+    \begin{lstlisting}[language=bash]
+git clone https://github.com/your-repo/quizcraft.git
+cd quizcraft/backend
+    \end{lstlisting}
+    
+    \item Install dependencies:
+    \begin{lstlisting}[language=bash]
+npm install
+    \end{lstlisting}
+    
+    \item Configure environment variables in \texttt{.env}:
+    \begin{lstlisting}[language=bash]
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/quizcraft
+JWT_SECRET=your_super_secret_key_here
+JWT_EXPIRE=7d
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-1.5-pro
+EMBEDDING_MODEL=gemini-embedding-001
+VECTOR_INDEX_NAME=quizembeddings_vector_index
+SERVER_IP=your_local_ip
+    \end{lstlisting}
+    
+    \item Set up database and seed data:
+    \begin{lstlisting}[language=bash]
+npm run setup-db
+npm run seed
+    \end{lstlisting}
+    
+    \item Start the development server:
+    \begin{lstlisting}[language=bash]
+npm run dev
+    \end{lstlisting}
+\end{enumerate}
+
+\subsection{Docker Deployment}
+
+\begin{lstlisting}[language=bash]
+# Build and run with Docker Compose
+docker-compose up --build
+
+# Run in detached mode
+docker-compose up -d
+
+# View logs
+docker-compose logs -f backend
+\end{lstlisting}
+
+\section{Frontend Deployment}
+
+\subsection{Local Development}
+
+\begin{enumerate}[noitemsep]
+    \item Navigate to frontend directory:
+    \begin{lstlisting}[language=bash]
+cd quizcraft/frontend
+npm install
+    \end{lstlisting}
+    
+    \item Configure API endpoint in \texttt{src/config/api.js}
+    
+    \item Start the development server:
+    \begin{lstlisting}[language=bash]
+npm start
+    \end{lstlisting}
+    
+    \item Run on specific platform:
+    \begin{lstlisting}[language=bash]
+# Android
+npm run android
+
+# iOS
+npm run ios
+
+# Web
+npm run web
+    \end{lstlisting}
+\end{enumerate}
+
+\section{Production Deployment}
+
+\subsection{Backend (Node.js)}
+
+Recommended platforms: Heroku, AWS EC2, DigitalOcean, or Vercel
+
+\subsection{Frontend (React Native)}
+
+\begin{itemize}[noitemsep]
+    \item Android: Build APK using Expo EAS Build
+    \item iOS: Build IPA using Expo EAS Build and submit to App Store
+    \item Web: Deploy to Netlify, Vercel, or GitHub Pages
+\end{itemize}
+
+
+\end{document}

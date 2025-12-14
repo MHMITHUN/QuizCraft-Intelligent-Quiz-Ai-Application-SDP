@@ -1,0 +1,156 @@
+{
+  "sections": [
+    {
+      "level": "2",
+      "title": "Abstract",
+      "style": "Heading 2",
+      "paragraph_index": 0
+    },
+    {
+      "level": "4",
+      "title": "1.1. Problem Specification",
+      "style": "Heading 4",
+      "paragraph_index": 51
+    },
+    {
+      "level": "4",
+      "title": "1.2. Objectives",
+      "style": "Heading 4",
+      "paragraph_index": 58
+    },
+    {
+      "level": "4",
+      "title": "1.4. Organization Of Project Report",
+      "style": "Heading 4",
+      "paragraph_index": 83
+    },
+    {
+      "level": "4",
+      "title": "2.2. Supporting Literatures",
+      "style": "Heading 4",
+      "paragraph_index": 110
+    },
+    {
+      "level": "4",
+      "title": "The design and development of QuizCraft are grounded in several key areas of academic and industry literature:",
+      "style": "Heading 4",
+      "paragraph_index": 111
+    },
+    {
+      "level": "4",
+      "title": "3.1. Technology & Tools",
+      "style": "Heading 4",
+      "paragraph_index": 155
+    },
+    {
+      "level": "5",
+      "title": "devices/emulators and supported incremental releases. Key features like authentication, AI generation, and vector search were managed via a backlog",
+      "style": "Heading 5",
+      "paragraph_index": 164
+    },
+    {
+      "level": "5",
+      "title": "3.2.2. Use Case Diagram",
+      "style": "Heading 5",
+      "paragraph_index": 165
+    },
+    {
+      "level": "5",
+      "title": "3.2.3. Context Level Diagram",
+      "style": "Heading 5",
+      "paragraph_index": 169
+    },
+    {
+      "level": "5",
+      "title": "3.2.5. Algorithms/Flowchart",
+      "style": "Heading 5",
+      "paragraph_index": 179
+    },
+    {
+      "level": "4",
+      "title": "5.1. System Requirement",
+      "style": "Heading 4",
+      "paragraph_index": 293
+    },
+    {
+      "level": "5",
+      "title": "5.1.1. Hardware Requirement",
+      "style": "Heading 5",
+      "paragraph_index": 295
+    },
+    {
+      "level": "5",
+      "title": "Client (Mobile App):",
+      "style": "Heading 5",
+      "paragraph_index": 296
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 18,
+      "columns": 3
+    },
+    {
+      "index": 1,
+      "rows": 9,
+      "columns": 2
+    },
+    {
+      "index": 2,
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "index": 3,
+      "rows": 8,
+      "columns": 3
+    },
+    {
+      "index": 4,
+      "rows": 1,
+      "columns": 3
+    },
+    {
+      "index": 5,
+      "rows": 1,
+      "columns": 3
+    },
+    {
+      "index": 6,
+      "rows": 5,
+      "columns": 4
+    },
+    {
+      "index": 7,
+      "rows": 8,
+      "columns": 3
+    }
+  ],
+  "images": [
+    "media/image5.png",
+    "media/image13.jpeg",
+    "media/image8.jpg",
+    "media/image3.jpeg",
+    "media/image16.jpg",
+    "media/image11.jpg",
+    "media/image2.jpg",
+    "media/image10.jpg",
+    "media/image15.jpeg",
+    "media/image6.jpg",
+    "media/image1.png",
+    "media/image9.jpg",
+    "media/image14.jpeg",
+    "media/image17.jpeg",
+    "media/image4.jpg",
+    "media/image12.jpg",
+    "media/image7.jpeg"
+  ],
+  "styles_used": [
+    "Normal",
+    "Heading 5",
+    "Heading 4",
+    "List Paragraph",
+    "Heading 2"
+  ]
+}
